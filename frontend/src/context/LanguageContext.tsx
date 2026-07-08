@@ -43,7 +43,10 @@ const enTranslations: Record<string, string> = {
   'product.inStock': 'In Stock', 'product.onlyLeft': 'Only {count} left', 'product.selectColor': 'Select Color',
   'product.description': 'Description', 'product.details': 'Details', 'product.material': 'Material',
   'product.careInstructions': 'Care Instructions', 'product.relatedProducts': 'You May Also Like',
-  'product.price': 'Price', 'product.discount': 'Discount',
+  'product.price': 'Price', 'product.discount': 'Discount', 'product.new': 'New', 'product.sale': 'Sale',
+  'product.allAges': 'All Ages', 'product.allMilestones': 'All Milestones', 'product.count': '{count} products',
+  'product.category.clothing': 'Clothing', 'product.category.toys': 'Toys', 'product.category.feeding': 'Feeding',
+  'product.category.nursery': 'Nursery', 'product.category.bath': 'Bath', 'product.category.gifts': 'Gifts',
   'product.filter.title': 'Filter Products', 'product.filter.ageStage': 'Age Stage',
   'product.filter.category': 'Category', 'product.filter.milestone': 'Sensory Milestone',
   'product.filter.priceRange': 'Price Range', 'product.filter.sortBy': 'Sort By',
@@ -82,6 +85,12 @@ const enTranslations: Record<string, string> = {
   'common.cancel': 'Cancel', 'common.delete': 'Delete', 'common.edit': 'Edit', 'common.create': 'Create',
   'common.search': 'Search', 'common.noResults': 'No results found', 'common.back': 'Back',
   'common.confirm': 'Confirm', 'common.close': 'Close',
+  'support.title': 'Support', 'support.whatsapp': 'WhatsApp', 'support.phone': 'Phone', 'support.email': 'Email',
+  'support.faq': 'Frequently Asked Questions', 'support.submitTicket': 'Submit a Ticket',
+  'support.ticketSuccess': 'Your ticket has been submitted. We will respond within 24 hours.',
+  'support.subject': 'Subject', 'support.subjectPlaceholder': 'How can we help?',
+  'support.message': 'Message', 'support.messagePlaceholder': 'Describe your issue...', 'support.submit': 'Submit Ticket',
+  'admin.tracking': 'Tracking:', 'admin.trackingPlaceholder': 'Tracking code...', 'admin.ship': 'Ship',
 };
 
 const faFlattened = flattenTranslations(faTranslationsRaw as unknown as Record<string, unknown>);

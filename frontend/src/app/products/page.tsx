@@ -33,12 +33,12 @@ export default function ProductsPage() {
   const [showFilters, setShowFilters] = useState(false);
 
   const categoryMap: Record<string, string> = {
-    'cat-1': language === 'en' ? 'Clothing' : 'پوشاک',
-    'cat-2': language === 'en' ? 'Toys' : 'اسباب‌بازی',
-    'cat-3': language === 'en' ? 'Feeding' : 'تغذیه',
-    'cat-4': language === 'en' ? 'Nursery' : 'اتاق کودک',
-    'cat-5': language === 'en' ? 'Bath' : 'حمام',
-    'cat-6': language === 'en' ? 'Gifts' : 'هدیه',
+    'cat-1': t('product.category.clothing'),
+    'cat-2': t('product.category.toys'),
+    'cat-3': t('product.category.feeding'),
+    'cat-4': t('product.category.nursery'),
+    'cat-5': t('product.category.bath'),
+    'cat-6': t('product.category.gifts'),
   };
 
   const hasFilters = filters.ageStage || filters.category || filters.milestone || filters.search;
@@ -54,7 +54,7 @@ export default function ProductsPage() {
               : t('nav.products')}
           </h1>
           <p className="mt-1 text-sm text-nude-500">
-            {products.length} {language === 'en' ? 'products' : 'محصول'}
+            {t('product.count').replace('{count}', String(products.length))}
           </p>
         </div>
         <Button
@@ -113,7 +113,7 @@ export default function ProductsPage() {
                 value: m.key,
                 label: language === 'en' ? m.labelEn : m.labelFa,
               }))}
-              placeholder={language === 'en' ? 'All Milestones' : 'همه نقاط عطف'}
+              placeholder={t('product.allMilestones')}
             />
             <Select
               label={t('product.filter.sortBy')}

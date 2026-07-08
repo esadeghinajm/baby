@@ -51,7 +51,7 @@ export default function SupportPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
       <h1 className="text-2xl font-semibold text-nude-800 sm:text-3xl">
-        {language === 'en' ? 'Support' : 'پشتیبانی'}
+        {t('support.title')}
       </h1>
 
       {/* Contact Methods */}
@@ -61,7 +61,7 @@ export default function SupportPage() {
             <MessageCircle className="h-5 w-5 text-sage-600" />
           </div>
           <div>
-            <p className="text-sm font-medium text-nude-800">WhatsApp</p>
+            <p className="text-sm font-medium text-nude-800">{t('support.whatsapp')}</p>
             <p className="text-xs text-nude-500">+98 912 345 6789</p>
           </div>
         </Card>
@@ -70,7 +70,7 @@ export default function SupportPage() {
             <Phone className="h-5 w-5 text-nude-600" />
           </div>
           <div>
-            <p className="text-sm font-medium text-nude-800">{language === 'en' ? 'Phone' : 'تلفن'}</p>
+            <p className="text-sm font-medium text-nude-800">{t('support.phone')}</p>
             <p className="text-xs text-nude-500">+98 21 1234 5678</p>
           </div>
         </Card>
@@ -79,7 +79,7 @@ export default function SupportPage() {
             <Mail className="h-5 w-5 text-cream-600" />
           </div>
           <div>
-            <p className="text-sm font-medium text-nude-800">Email</p>
+            <p className="text-sm font-medium text-nude-800">{t('support.email')}</p>
             <p className="text-xs text-nude-500">hello@babaandbabe.com</p>
           </div>
         </Card>
@@ -88,7 +88,7 @@ export default function SupportPage() {
       {/* FAQ */}
       <section className="mt-12">
         <h2 className="text-xl font-semibold text-nude-800">
-          {language === 'en' ? 'Frequently Asked Questions' : 'سوالات متداول'}
+          {t('support.faq')}
         </h2>
         <div className="mt-4 space-y-2">
           {faqs.map((faq, idx) => (
@@ -119,32 +119,30 @@ export default function SupportPage() {
       {/* Ticket Form */}
       <section className="mt-12">
         <h2 className="text-xl font-semibold text-nude-800">
-          {language === 'en' ? 'Submit a Ticket' : 'ارسال تیکت'}
+          {t('support.submitTicket')}
         </h2>
         {submitted ? (
           <Card className="mt-4 text-center">
             <p className="text-sage-600">
-              {language === 'en'
-                ? 'Your ticket has been submitted. We will respond within 24 hours.'
-                : 'تیکت شما ثبت شد. ظرف ۲۴ ساعت پاسخ خواهیم داد.'}
+              {t('support.ticketSuccess')}
             </p>
           </Card>
         ) : (
           <form onSubmit={handleSubmitTicket} className="mt-4 space-y-4">
             <Input
-              label={language === 'en' ? 'Subject' : 'موضوع'}
+              label={t('support.subject')}
               value={ticket.subject}
               onChange={(e) => setTicket((prev) => ({ ...prev, subject: e.target.value }))}
-              placeholder={language === 'en' ? 'How can we help?' : 'چگونه می‌توانیم کمک کنیم؟'}
+              placeholder={t('support.subjectPlaceholder')}
             />
             <Textarea
-              label={language === 'en' ? 'Message' : 'پیام'}
+              label={t('support.message')}
               value={ticket.message}
               onChange={(e) => setTicket((prev) => ({ ...prev, message: e.target.value }))}
-              placeholder={language === 'en' ? 'Describe your issue...' : 'مشکل خود را توضیح دهید...'}
+              placeholder={t('support.messagePlaceholder')}
             />
             <Button type="submit">
-              {language === 'en' ? 'Submit Ticket' : 'ارسال تیکت'}
+              {t('support.submit')}
             </Button>
           </form>
         )}

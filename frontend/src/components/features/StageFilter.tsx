@@ -13,7 +13,7 @@ interface StageFilterProps {
 const stages: AgeStage[] = ['0-3m', '3-6m', '6-9m', '9-12m'];
 
 export function StageFilter({ selected, onChange }: StageFilterProps) {
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
 
   return (
     <div className="flex gap-2 overflow-x-auto pb-2">
@@ -26,7 +26,7 @@ export function StageFilter({ selected, onChange }: StageFilterProps) {
             : 'border-nude-200 text-nude-600 hover:border-nude-300'
         )}
       >
-        {language === 'en' ? 'All Ages' : 'همه سنین'}
+        {t('product.allAges')}
       </button>
       {stages.map((stage) => (
         <button

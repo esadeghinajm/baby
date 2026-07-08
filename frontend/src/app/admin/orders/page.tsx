@@ -52,13 +52,13 @@ const mockOrders: Order[] = [
   },
 ];
 
-const statusLabels: Record<OrderStatus, string> = {
-  'pending-payment': 'Pending Payment',
-  'processing': 'Processing',
-  'shipped': 'Shipped',
-  'delivered': 'Delivered',
-  'cancelled': 'Cancelled',
-  'returned': 'Returned',
+const statusKeys: Record<OrderStatus, string> = {
+  'pending-payment': 'admin.orderStatus.pending-payment',
+  'processing': 'admin.orderStatus.processing',
+  'shipped': 'admin.orderStatus.shipped',
+  'delivered': 'admin.orderStatus.delivered',
+  'cancelled': 'admin.orderStatus.cancelled',
+  'returned': 'admin.orderStatus.returned',
 };
 
 export default function AdminOrdersPage() {
@@ -114,23 +114,23 @@ export default function AdminOrdersPage() {
                         : 'default'
                     }
                   >
-                    {statusLabels[order.status]}
+                    {t(statusKeys[order.status])}
                   </Badge>
                 </div>
                 <p className="text-xs text-nude-500">
                   {order.createdAt} — {order.shippingAddress}
                 </p>
                 <p className="text-sm font-medium text-nude-700">
-                  {language === 'en'
-                    ? `${order.finalTotal.toLocaleString()} T`
-                    : `${order.finalTotal.toLocaleString('fa-IR')} تومان`}
+                    {language === 'en'
+                      ? `${order.finalTotal.toLocaleString()} T`
+                      : `${order.finalTotal.toLocaleString('fa-IR')} تومان`}
                 </p>
               </div>
 
               <div className="flex flex-col gap-2 sm:items-end">
                 {order.status === 'shipped' && order.trackingCode && (
                   <p className="text-xs text-sage-600">
-                    {language === 'en' ? `Tracking: ${order.trackingCode}` : `کد رهگیری: ${order.trackingCode}`}
+                    {t('admin.tracking')} {order.trackingCode}
                   </p>
                 )}
 
@@ -146,14 +146,14 @@ export default function AdminOrdersPage() {
                           : 'bg-nude-100 text-nude-600 hover:bg-nude-200'
                       )}
                     >
-                      {statusLabels[status]}
+                      {t(statusKeys[status])}
                     </button>
                   ))}
                 </div>
 
                 <div className="mt-2 flex gap-2">
                   <Input
-                    placeholder={language === 'en' ? 'Tracking code...' : 'کد رهگیری...'}
+                    placeholder={t('admin.trackingPlaceholder')}
                     value={trackingInputs[order.id] || ''}
                     onChange={(e) =>
                       setTrackingInputs((prev) => ({ ...prev, [order.id]: e.target.value }))
@@ -166,7 +166,7 @@ export default function AdminOrdersPage() {
                     onClick={() => handleStatusChange(order.id, 'shipped')}
                     disabled={!trackingInputs[order.id]}
                   >
-                    {language === 'en' ? 'Ship' : 'ارسال'}
+                    {t('admin.ship')}
                   </Button>
                 </div>
               </div>

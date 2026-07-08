@@ -14,7 +14,7 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product }: ProductCardProps) {
-  const { language, dir } = useLanguage();
+  const { language, dir, t } = useLanguage();
   const { addItem } = useCart();
   const isOutOfStock = product.stock === 0;
   const isLowStock = product.stock > 0 && product.stock <= 5;
@@ -39,9 +39,9 @@ export function ProductCard({ product }: ProductCardProps) {
             loading="lazy"
           />
           <div className="absolute left-3 top-3 flex flex-col gap-1">
-            {product.newArrival && <Badge variant="success">New</Badge>}
-            {hasDiscount && <Badge variant="warning">Sale</Badge>}
-            {isOutOfStock && <Badge variant="soldout">Sold Out</Badge>}
+            {product.newArrival && <Badge variant="success">{t('product.new')}</Badge>}
+            {hasDiscount && <Badge variant="warning">{t('product.sale')}</Badge>}
+            {isOutOfStock && <Badge variant="soldout">{t('product.soldOut')}</Badge>}
           </div>
           {isLowStock && !isOutOfStock && (
             <div className="absolute bottom-3 left-3">
@@ -100,7 +100,7 @@ export function ProductCard({ product }: ProductCardProps) {
             if (!isOutOfStock) addItem(product);
           }}
         >
-          {isOutOfStock ? 'Notify Me' : <><ShoppingBag className="h-4 w-4" /> Add to Cart</>}
+          {isOutOfStock ? t('product.notifyMe') : <><ShoppingBag className="h-4 w-4" /> {t('product.addToCart')}</>}
         </Button>
       </div>
     </div>
