@@ -1,0 +1,20 @@
+{
+  "name": "baba/backend-php",
+  "description": "baba & babe PHP JSON API backend",
+  "type": "project",
+  "autoload": {
+    "psr-4": {
+      "App\\": "src/"
+    },
+    "files": [
+      "src/Helpers/functions.php"
+    ]
+  },
+  "require": {
+    "php": ">=8.1"
+  },
+  "scripts": {
+    "serve": "php -S localhost:4000 -t public",
+    "migrate": "php public/index.php --migrate"
+  }
+}
