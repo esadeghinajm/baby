@@ -45,7 +45,7 @@ export function ProductCard({ product }: ProductCardProps) {
           </div>
           {isLowStock && !isOutOfStock && (
             <div className="absolute bottom-3 left-3">
-              <Badge variant="warning">{language === 'en' ? `Only ${product.stock} left` : `تنها ${product.stock} عدد`}</Badge>
+              <Badge variant="warning">{t('product.onlyLeft').replace('{count}', String(product.stock))}</Badge>
             </div>
           )}
         </div>

@@ -35,12 +35,8 @@ export default function HomePage() {
         <div className="mb-8 flex items-center justify-between">
           <h2 className="text-2xl font-semibold text-nude-800 sm:text-3xl">
             {selectedStage
-              ? language === 'en'
-                ? `For ${selectedStage}`
-                : `برای ${selectedStage}`
-              : language === 'en'
-              ? 'Curated for You'
-              : 'انتخابی برای شما'}
+              ? t('hero.forStage').replace('{stage}', selectedStage)
+              : t('hero.curated')}
           </h2>
           <Link href="/products">
             <Button variant="ghost" size="sm">
@@ -69,24 +65,24 @@ export default function HomePage() {
       <section className="bg-nude-100 py-16">
         <div className="mx-auto max-w-7xl px-6">
           <h2 className="mb-8 text-2xl font-semibold text-nude-800 sm:text-3xl">
-            {language === 'en' ? 'Shop by Category' : 'خرید بر اساس دسته'}
+            {t('hero.shopByCategory')}
           </h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[
               {
                 slug: 'toys',
                 img: 'https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=600&q=80',
-                name: language === 'en' ? 'Wooden Toys' : 'اسباب‌بازی چوبی',
+                nameKey: 'product.category.toys',
               },
               {
                 slug: 'clothing',
                 img: 'https://images.unsplash.com/photo-1522771930-78848d9293e8?w=600&q=80',
-                name: language === 'en' ? 'Swaddles & Apparel' : 'قنداق و پوشاک',
+                nameKey: 'product.category.clothing',
               },
               {
                 slug: 'nursery',
                 img: 'https://images.unsplash.com/photo-1595503241227-11b025502eb4?w=600&q=80',
-                name: language === 'en' ? 'Nursery Décor' : 'دکوراسیون اتاق',
+                nameKey: 'product.category.nursery',
               },
             ].map((cat) => (
               <Link
@@ -96,13 +92,13 @@ export default function HomePage() {
               >
                 <img
                   src={cat.img}
-                  alt={cat.name}
+                  alt={t(cat.nameKey)}
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-nude-900/60 to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-4">
-                  <h3 className="text-lg font-semibold text-white">{cat.name}</h3>
+                  <h3 className="text-lg font-semibold text-white">{t(cat.nameKey)}</h3>
                 </div>
               </Link>
             ))}
@@ -116,24 +112,24 @@ export default function HomePage() {
           {[
             {
               emoji: '🌿',
-              title: language === 'en' ? '100% Organic' : '۱۰۰٪ ارگانیک',
-              desc: language === 'en' ? 'GOTS certified organic materials' : 'مواد ارگانیک دارای گواهی GOTS',
+              titleKey: 'trust.organic',
+              descKey: 'trust.organicDesc',
             },
             {
               emoji: '✋',
-              title: language === 'en' ? 'Handcrafted' : 'دست‌ساز',
-              desc: language === 'en' ? 'Made with love and attention' : 'ساخته شده با عشق و دقت',
+              titleKey: 'trust.handcrafted',
+              descKey: 'trust.handcraftedDesc',
             },
             {
               emoji: '📦',
-              title: language === 'en' ? 'Free Shipping' : 'ارسال رایگان',
-              desc: language === 'en' ? 'On orders over 2,000,000 Toman' : 'برای سفارش‌های بالای ۲,۰۰۰,۰۰۰ تومان',
+              titleKey: 'trust.shipping',
+              descKey: 'trust.shippingDesc',
             },
           ].map((item) => (
-            <div key={item.title} className="rounded-2xl bg-white p-8 shadow-sm">
+            <div key={item.titleKey} className="rounded-2xl bg-white p-8 shadow-sm">
               <span className="text-4xl">{item.emoji}</span>
-              <h3 className="mt-4 text-lg font-semibold text-nude-800">{item.title}</h3>
-              <p className="mt-2 text-sm text-nude-500">{item.desc}</p>
+              <h3 className="mt-4 text-lg font-semibold text-nude-800">{t(item.titleKey)}</h3>
+              <p className="mt-2 text-sm text-nude-500">{t(item.descKey)}</p>
             </div>
           ))}
         </div>
