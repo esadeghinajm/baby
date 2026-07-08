@@ -15,7 +15,7 @@ import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { products } from '@/data/products';
 import { useDiscounts } from '@/hooks/useDiscounts';
-import { getAgeStageLabel, getStockStatus } from '@/lib/utils';
+import { formatPrice, getAgeStageLabel, getStockStatus } from '@/lib/utils';
 import { cn } from '@/lib/cn';
 import type { OutOfStockNotification } from '@/types';
 
@@ -76,7 +76,7 @@ export default function ProductDetail() {
 
         <div className="grid gap-8 lg:grid-cols-2">
           {/* Gallery */}
-          <ProductGallery images={product.images} productName={language === 'en' ? product.name : product.nameFa} />
+          <ProductGallery images={product.images} productName={language === 'en' ? product.name : product.nameFa} selectedColor={selectedColor} />
 
           {/* Product Info */}
           <div className="flex flex-col">
@@ -90,22 +90,21 @@ export default function ProductDetail() {
               {discount ? (
                 <>
                   <span className="text-3xl font-bold text-nude-800">
-                    {language === 'en'
-                      ? `${(product.price - (discount.type === 'percentage' ? Math.round(product.price * discount.value / 100) : discount.value)).toLocaleString()} T`
-                      : `${(product.price - (discount.type === 'percentage' ? Math.round(product.price * discount.value / 100) : discount.value)).toLocaleString('fa-IR')} تومان`}
+                    {formatPrice(
+                      product.price - (discount.type === 'percentage'
+                        ? Math.round(product.price * discount.value / 100)
+                        : discount.value),
+                      language
+                    )}
                   </span>
                   <span className="text-lg text-nude-400 line-through">
-                    {language === 'en'
-                      ? `${product.price.toLocaleString()} T`
-                      : `${product.price.toLocaleString('fa-IR')} تومان`}
+                    {formatPrice(product.price, language)}
                   </span>
                   <DiscountBadge discount={discount} />
                 </>
               ) : (
                 <span className="text-3xl font-bold text-nude-800">
-                  {language === 'en'
-                    ? `${product.price.toLocaleString()} T`
-                    : `${product.price.toLocaleString('fa-IR')} تومان`}
+                  {formatPrice(product.price, language)}
                 </span>
               )}
             </div>
@@ -129,7 +128,9 @@ export default function ProductDetail() {
                       stockStatus.variant === 'outofstock' && 'bg-red-500'
                     )}
                   />
-                  {stockStatus.label}
+                  {stockStatus.variant === 'low'
+                    ? t(stockStatus.label).replace('{count}', String(product.stock))
+                    : t(stockStatus.label)}
                 </span>
               </div>
             )}

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { cn } from '@/lib/cn';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { ProductImage } from '@/types';
@@ -8,18 +8,29 @@ import type { ProductImage } from '@/types';
 interface ProductGalleryProps {
   images: ProductImage[];
   productName: string;
+  selectedColor?: string;
 }
 
-export function ProductGallery({ images, productName }: ProductGalleryProps) {
+export function ProductGallery({ images, productName, selectedColor }: ProductGalleryProps) {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [touchStart, setTouchStart] = useState(0);
 
+  const filtered = selectedColor
+    ? images.filter((img) => !img.color || img.color === selectedColor)
+    : images;
+
+  const displayImages = filtered.length > 0 ? filtered : images;
+
+  useEffect(() => {
+    setSelectedIndex(0);
+  }, [selectedColor]);
+
   const handlePrev = () => {
-    setSelectedIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
+    setSelectedIndex((prev) => (prev === 0 ? displayImages.length - 1 : prev - 1));
   };
 
   const handleNext = () => {
-    setSelectedIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
+    setSelectedIndex((prev) => (prev === displayImages.length - 1 ? 0 : prev + 1));
   };
 
   const handleTouchStart = (e: React.TouchEvent) => {
@@ -37,7 +48,7 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
   return (
     <div className="grid gap-4 lg:grid-cols-[100px_1fr]">
       <div className="hidden flex-col gap-2 lg:flex">
-        {images.map((img, idx) => (
+        {displayImages.map((img, idx) => (
           <button
             key={img.id}
             onClick={() => setSelectedIndex(idx)}
@@ -75,7 +86,7 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
-          {images.map((img, idx) => (
+          {displayImages.map((img, idx) => (
             <div
               key={img.id}
               className="h-full w-full flex-shrink-0 transition-transform duration-300"
@@ -93,7 +104,7 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
 
         {/* Mobile dots */}
         <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5 md:hidden">
-          {images.map((_, idx) => (
+          {displayImages.map((_, idx) => (
             <button
               key={idx}
               onClick={() => setSelectedIndex(idx)}

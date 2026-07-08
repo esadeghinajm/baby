@@ -3,6 +3,7 @@
 import { createContext, useState, useEffect, useCallback, type ReactNode } from 'react';
 import type { Language } from '@/types';
 import { translations as faTranslationsRaw } from '@/data/translations';
+const faNested = faTranslationsRaw.fa as unknown as Record<string, unknown>;
 
 interface LanguageContextType {
   language: Language;
@@ -78,6 +79,8 @@ const enTranslations: Record<string, string> = {
   'footer.rights': 'All rights reserved', 'footer.about': 'About Us', 'footer.contact': 'Contact Us',
   'footer.faq': 'FAQ', 'footer.shipping': 'Shipping', 'footer.returns': 'Returns',
   'footer.privacy': 'Privacy', 'footer.language': 'Language',
+  'footer.tagline': 'Curating the finest minimalist essentials for your baby\'s first year. Organic, sustainable, beautiful.',
+  'footer.madeWith': 'Made with',
   'admin.dashboard': 'Dashboard', 'admin.products': 'Products', 'admin.categories': 'Categories',
   'admin.orders': 'Orders', 'admin.discounts': 'Discounts', 'admin.inventory': 'Inventory',
   'admin.tickets': 'Tickets', 'admin.newProduct': 'New Product', 'admin.editProduct': 'Edit Product',
@@ -111,7 +114,7 @@ const enTranslations: Record<string, string> = {
   'admin.allInventory': 'All Products Inventory', 'admin.lowStockItems': 'Low Stock Items',
 };
 
-const faFlattened = flattenTranslations(faTranslationsRaw as unknown as Record<string, unknown>);
+const faFlattened = flattenTranslations(faNested);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState<Language>('en');

@@ -1,12 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useLanguage } from '@/hooks/useLanguage';
 import { useProducts } from '@/hooks/useProducts';
 import { ProductCard } from '@/components/features/ProductCard';
 import { StageFilter } from '@/components/features/StageFilter';
-import { ProductGallery } from '@/components/features/ProductGallery';
 import { Select } from '@/components/ui/Select';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
@@ -24,6 +23,14 @@ const milestones: { key: SensoryMilestone; labelEn: string; labelFa: string }[] 
 ];
 
 export default function ProductsPage() {
+  return (
+    <Suspense fallback={<div className="mx-auto max-w-7xl px-4 py-8 sm:px-6"><p className="text-nude-500">Loading...</p></div>}>
+      <ProductsContent />
+    </Suspense>
+  );
+}
+
+function ProductsContent() {
   const searchParams = useSearchParams();
   const categoryParam = searchParams.get('category');
   const { language, t } = useLanguage();

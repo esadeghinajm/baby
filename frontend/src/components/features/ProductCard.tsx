@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import type { Product } from '@/types';
 import { cn } from '@/lib/cn';
+import { formatPrice } from '@/lib/utils';
 
 interface ProductCardProps {
   product: Product;
@@ -77,15 +78,11 @@ export function ProductCard({ product }: ProductCardProps) {
         <div className="mt-3 flex items-center justify-between">
           <div className="flex items-baseline gap-2">
             <span className="text-sm font-bold text-nude-800">
-              {language === 'en'
-                ? `${product.price.toLocaleString()} T`
-                : `${product.price.toLocaleString('fa-IR')} تومان`}
+              {formatPrice(product.price, language)}
             </span>
             {product.comparePrice && (
               <span className="text-xs text-nude-400 line-through">
-                {language === 'en'
-                  ? `${product.comparePrice.toLocaleString()} T`
-                  : `${product.comparePrice.toLocaleString('fa-IR')} تومان`}
+                {formatPrice(product.comparePrice, language)}
               </span>
             )}
           </div>

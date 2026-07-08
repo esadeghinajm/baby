@@ -19,9 +19,7 @@ export function Footer() {
               <span className="text-lg font-light tracking-wide text-sage-600">babe</span>
             </Link>
             <p className="mt-3 text-sm leading-relaxed text-nude-600">
-              {language === 'en'
-                ? 'Curating the finest minimalist essentials for your baby\'s first year. Organic, sustainable, beautiful.'
-                : 'انتخابی از بهترین ملزومات مینیمال برای اولین سال زندگی کودک شما. ارگانیک، پایدار، زیبا.'}
+              {t('footer.tagline')}
             </p>
           </div>
 
