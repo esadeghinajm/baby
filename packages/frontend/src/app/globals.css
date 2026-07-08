@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-vazir: 'Vazirmatn', system-ui, sans-serif;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-nude-50 text-nude-900 antialiased;
+  }
+
+  ::selection {
+    @apply bg-nude-200 text-nude-900;
+  }
+
+  /* Fluid typography */
+  h1 { @apply text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight; }
+  h2 { @apply text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight; }
+  h3 { @apply text-xl sm:text-2xl font-semibold; }
+  h4 { @apply text-lg sm:text-xl font-medium; }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-nude-100;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-nude-300;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-nude-400;
+  }
+}
+
+@layer components {
+  .line-clamp-1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+@layer utilities {
+  .min-h-screen-safe {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* RTL specific overrides */
+[dir="rtl"] .lucide-chevron-left {
+  transform: rotate(180deg);
+}
+
+[dir="rtl"] .lucide-chevron-right {
+  transform: rotate(180deg);
+}
+
+[dir="rtl"] .lucide-arrow-right {
+  transform: rotate(180deg);
+}
+
+[dir="rtl"] .lucide-arrow-left {
+  transform: rotate(180deg);
+}
+
+/* Vazirmatn font */
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Import Vazirmatn via CSS */
+@import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css') layer(base);
