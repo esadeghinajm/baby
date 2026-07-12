@@ -3,17 +3,18 @@
 import { useLanguage } from '@/hooks/useLanguage';
 import { useDiscounts } from '@/hooks/useDiscounts';
 import { Card } from '@/components/ui/Card';
-import { products } from '@/data/products';
+import { getProducts } from '@/lib/productStore';
 import { Package, ShoppingCart, Users, DollarSign, Warehouse } from 'lucide-react';
 
 export default function AdminDashboardPage() {
   const { language, t } = useLanguage();
   const { activeDiscounts } = useDiscounts();
 
-  const totalProducts = products.length;
-  const totalStock = products.reduce((sum, p) => sum + p.stock, 0);
-  const outOfStock = products.filter((p) => p.stock === 0).length;
-  const totalValue = products.reduce((sum, p) => sum + p.price * p.stock, 0);
+  const allProducts = getProducts();
+  const totalProducts = allProducts.length;
+  const totalStock = allProducts.reduce((sum, p) => sum + p.stock, 0);
+  const outOfStock = allProducts.filter((p) => p.stock === 0).length;
+  const totalValue = allProducts.reduce((sum, p) => sum + p.price * p.stock, 0);
 
   const stats = [
     { icon: Package, label: language === 'en' ? 'Total Products' : 'کل محصولات', value: totalProducts, color: 'bg-sage-100 text-sage-600' },
@@ -57,7 +58,7 @@ export default function AdminDashboardPage() {
                 </tr>
               </thead>
               <tbody>
-                {products.map((product) => (
+                {allProducts.map((product) => (
                   <tr key={product.id} className="border-b border-nude-100">
                     <td className="py-3 pr-4">
                       <div className="flex items-center gap-3">

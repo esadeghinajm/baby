@@ -14,9 +14,7 @@ export function Footer() {
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <Link href="/" className="flex items-center gap-2">
-              <span className="text-lg font-bold tracking-tight text-nude-800">baba</span>
-              <span className="text-xs text-nude-400">&</span>
-              <span className="text-lg font-light tracking-wide text-sage-600">babe</span>
+              <span className="text-lg font-bold tracking-tight text-nude-800">مامانی</span>
             </Link>
             <p className="mt-3 text-sm leading-relaxed text-nude-600">
               {t('footer.tagline')}
@@ -65,13 +63,13 @@ export function Footer() {
             </h3>
             <LanguageSwitcher />
             <p className="mt-4 text-xs text-nude-400">
-              &copy; {new Date().getFullYear()} baba & babe. {t('footer.rights')}.
+              &copy; {new Date().getFullYear()} مامانی. {t('footer.rights')}.
             </p>
           </div>
         </div>
 
         <div className="mt-10 flex items-center justify-center gap-1 border-t border-nude-200 pt-6 text-center text-xs text-nude-400">
-          {t('footer.rights')} &copy; {new Date().getFullYear()} baba & babe.
+          {t('footer.rights')} &copy; {new Date().getFullYear()} مامانی.
           <Heart className="mx-1 inline h-3 w-3 text-red-300" />
         </div>
       </div>

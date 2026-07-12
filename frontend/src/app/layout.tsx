@@ -3,7 +3,7 @@ import './globals.css';
 import { Providers } from './providers';
 
 export const metadata: Metadata = {
-  title: 'baba & babe | Minimalist Baby Essentials',
+  title: 'مامانی | شیک‌ترین ملزومات کودک',
   description:
     'Curating the finest minimalist essentials for your baby\'s first year. Organic, sustainable, and beautiful products for 0-12 months.',
   keywords: ['baby', 'minimalist', 'organic', 'ecommerce', 'newborn', 'baby products'],

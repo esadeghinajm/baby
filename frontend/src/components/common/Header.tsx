@@ -19,9 +19,7 @@ export function Header() {
     <header className="sticky top-0 z-40 hidden border-b border-nude-200 bg-white/95 backdrop-blur-sm md:block">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
         <Link href="/" className="flex items-center gap-2">
-          <span className="text-xl font-bold tracking-tight text-nude-800">baba</span>
-          <span className="text-xs text-nude-400">&</span>
-          <span className="text-xl font-light tracking-wide text-sage-600">babe</span>
+          <span className="text-xl font-bold tracking-tight text-nude-800">مامانی</span>
         </Link>
 
         <nav className="flex items-center gap-8">

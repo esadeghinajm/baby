@@ -208,7 +208,7 @@ class Database
                 'milestones' => '["motor-skills","tactile","visual"]',
                 'tags' => '["montessori","sensory","busy-board"]',
                 'featured' => 1, 'new_arrival' => 0, 'created_at' => '2026-03-01T00:00:00Z',
-            },
+            ],
             [
                 'id' => 'prod-7', 'name' => 'Knit Organic Bear Bonnet',
                 'name_fa' => 'کلاه بافتنی خرسی ارگانیک',

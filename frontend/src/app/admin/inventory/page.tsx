@@ -3,16 +3,17 @@
 import { useLanguage } from '@/hooks/useLanguage';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
-import { products } from '@/data/products';
+import { getProducts } from '@/lib/productStore';
 import { Warehouse, AlertTriangle, Package } from 'lucide-react';
 
 export default function AdminInventoryPage() {
   const { language, t } = useLanguage();
 
-  const totalProducts = products.length;
-  const totalStock = products.reduce((sum, p) => sum + p.stock, 0);
-  const outOfStock = products.filter((p) => p.stock === 0);
-  const lowStock = products.filter((p) => p.stock > 0 && p.stock <= 5);
+  const allProducts = getProducts();
+  const totalProducts = allProducts.length;
+  const totalStock = allProducts.reduce((sum, p) => sum + p.stock, 0);
+  const outOfStock = allProducts.filter((p) => p.stock === 0);
+  const lowStock = allProducts.filter((p) => p.stock > 0 && p.stock <= 5);
 
   return (
     <div className="p-6">
@@ -69,7 +70,7 @@ export default function AdminInventoryPage() {
               </tr>
             </thead>
             <tbody>
-              {products.map((product) => (
+              {allProducts.map((product) => (
                 <tr key={product.id} className="border-b border-nude-100">
                   <td className="py-3 pr-4">
                     <div className="flex items-center gap-3">

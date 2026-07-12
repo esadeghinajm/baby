@@ -135,6 +135,19 @@ export interface SupportTicket {
   updatedAt: string;
 }
 
+export interface Banner {
+  id: string;
+  image: string;
+  titleEn: string[];
+  titleFa: string[];
+  subtitle: string;
+  cta: string;
+  trust: string;
+  link?: string;
+  active: boolean;
+  order: number;
+}
+
 export type Language = 'en' | 'fa';
 
 export interface TranslationMap {

@@ -13,7 +13,7 @@ import { ProductCard } from '@/components/features/ProductCard';
 import { DiscountBadge } from '@/components/features/DiscountBadge';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
-import { products } from '@/data/products';
+import { getProducts } from '@/lib/productStore';
 import { useDiscounts } from '@/hooks/useDiscounts';
 import { formatPrice, getAgeStageLabel, getStockStatus } from '@/lib/utils';
 import { cn } from '@/lib/cn';
@@ -25,7 +25,7 @@ export default function ProductDetail() {
   const { addItem } = useCart();
   const { getApplicableDiscount } = useDiscounts();
 
-  const product = products.find((p) => p.id === id);
+  const product = getProducts().find((p) => p.id === id);
   const [selectedColor, setSelectedColor] = useState(product?.colors[0]?.hex);
   const [quantity, setQuantity] = useState(1);
 
@@ -36,7 +36,7 @@ export default function ProductDetail() {
   const relatedProducts = useMemo(
     () =>
       product
-        ? products
+        ? getProducts()
             .filter((p) => p.categoryId === product.categoryId && p.id !== product.id)
             .slice(0, 4)
         : [],

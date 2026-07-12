@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import type { Product, AgeStage, SensoryMilestone } from '@/types';
-import { products } from '@/data/products';
+import { getProducts } from '@/lib/productStore';
 import { categories } from '@/data/categories';
 
 interface ProductFilters {
@@ -28,7 +28,7 @@ export function useProducts(initialFilters?: Partial<ProductFilters>) {
   });
 
   const filtered = useMemo(() => {
-    let result = [...products];
+    let result = [...getProducts()];
 
     if (filters.search) {
       const q = filters.search.toLowerCase();

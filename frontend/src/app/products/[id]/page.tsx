@@ -1,8 +1,8 @@
-import { products } from '@/data/products';
+import { getProducts } from '@/lib/productStore';
 import ProductDetail from './ProductDetail';
 
 export function generateStaticParams() {
-  return products.map((product) => ({ id: product.id }));
+  return getProducts().map((product) => ({ id: product.id }));
 }
 
 export default function ProductDetailPage() {

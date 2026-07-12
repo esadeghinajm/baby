@@ -71,17 +71,17 @@ export default function HomePage() {
             {[
               {
                 slug: 'toys',
-                img: 'https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=600&q=80',
+                img: '/images/categories/toys.jpg',
                 nameKey: 'product.category.toys',
               },
               {
                 slug: 'clothing',
-                img: 'https://images.unsplash.com/photo-1522771930-78848d9293e8?w=600&q=80',
+                img: '/images/categories/clothing.jpg',
                 nameKey: 'product.category.clothing',
               },
               {
                 slug: 'nursery',
-                img: 'https://images.unsplash.com/photo-1595503241227-11b025502eb4?w=600&q=80',
+                img: '/images/categories/nursery.jpg',
                 nameKey: 'product.category.nursery',
               },
             ].map((cat) => (
