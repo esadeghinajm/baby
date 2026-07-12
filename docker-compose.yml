@@ -1,12 +1,8 @@
 services:
   frontend:
-    image: nginx:alpine
+    image: baby-frontend
     ports:
       - "3000:80"
-    volumes:
-      - ./frontend/out:/usr/share/nginx/html:ro
-      - ./frontend/public/images:/usr/share/nginx/html/images:ro
-      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
     depends_on:
       - backend
 

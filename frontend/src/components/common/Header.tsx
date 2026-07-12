@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ShoppingBag, Heart } from 'lucide-react';
+import { ShoppingBag, Heart, LogIn } from 'lucide-react';
 import { useLanguage } from '@/hooks/useLanguage';
 import { useCart } from '@/hooks/useCart';
 import { LanguageSwitcher } from './LanguageSwitcher';
@@ -41,6 +41,13 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-4">
+          <Link
+            href="/login"
+            className="flex items-center gap-1.5 rounded-lg border-2 border-nude-200 px-3 py-1.5 text-sm font-medium min-h-[36px] text-nude-700 transition-colors hover:border-nude-400 hover:bg-nude-50"
+          >
+            <LogIn className="h-4 w-4" />
+            {t('nav.login')}
+          </Link>
           <LanguageSwitcher />
           <button className="relative flex h-10 w-10 items-center justify-center rounded-full text-nude-600 transition-colors hover:bg-nude-100 hover:text-nude-900">
             <Heart className="h-5 w-5" />
